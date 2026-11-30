@@ -81,6 +81,7 @@ Trạng thái: `draft` → `scored` → `validated` → `approved` → `handed-o
 ```
 # IDEA-007 · SiteStamp
 Track: sub · Nền tảng: ios trước · Thị trường: us, gb · Vòng: 2026-W49 · Trạng thái: scored
+Dự án: <đường dẫn thư mục app, ghi khi bàn giao — /scout-review tìm mkt/ và qa/ ở đó>
 
 ## Một câu
 <Ai> dùng để <làm gì> mà không phải <nỗi đau>.
@@ -110,10 +111,12 @@ Lý do mạnh nhất để KHÔNG làm: ...
 ## handoff/IDEA-xxx/VALIDATION.md
 ```
 # Kiểm chứng IDEA-007
-Kết luận: ĐỦ ĐỂ BUILD | CẦN TEST TRẢ PHÍ | KHÔNG ĐỦ
+Kết luận: ĐỦ ĐỂ BUILD | CẦN TEST NỘI DUNG | CẦN TEST TRẢ PHÍ | KHÔNG ĐỦ
 ## Đã kiểm (miễn phí)
 | Giả định | Cách kiểm | Kết quả | Nguồn |
 ## Chưa kiểm được
+## Test nội dung t0           (izi-marketing chạy bằng /mkt t0: 3 góc thông điệp gắn P-xxx, kênh, 3–5 bài, ngưỡng đạt theo cột của mkt/T0_RESULT.md)
+## Kết quả test nội dung      (chép dòng của IDEA này từ mkt/T0_RESULT.md khi có)
 ## Test trả phí đề xuất       (trang giới thiệu thử, quảng cáo, ngân sách trần, ngưỡng đạt — người dùng tự chạy)
 ```
 

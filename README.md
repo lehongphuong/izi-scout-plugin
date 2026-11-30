@@ -136,7 +136,24 @@ scout/.guard-off
 /team-build scout/handoff/IDEA-007/REQUIREMENTS.md
 ```
 
-`/team-build` làm đúng và đủ yêu cầu, không thêm. Vì vậy `REQUIREMENTS.md` của izi-scout viết sẵn cả những thứ dễ bị quên: paywall, khôi phục giao dịch, xoá tài khoản, sự kiện analytics, mục Ngoài phạm vi, thứ tự cắt khi thiếu thời gian. Agent `store-review` của izi-team dùng mục Store listing trong `MARKETING_BRIEF.md` khi soạn listing.
+`/team-build` làm đúng và đủ yêu cầu, không thêm. Vì vậy `REQUIREMENTS.md` của izi-scout viết sẵn cả những thứ dễ bị quên: paywall, khôi phục giao dịch, xoá tài khoản, sự kiện analytics, mục Ngoài phạm vi, thứ tự cắt khi thiếu thời gian. Agent `store-review` của izi-team lấy mục Store listing trong `MARKETING_BRIEF.md` làm bản gốc khi soạn listing (izi-team ≥ 0.6.5).
+
+## Nối với izi-marketing
+
+[izi-marketing](https://github.com/lehongphuong/izi-marketing-plugin) (≥ 0.1.1) là team marketing ảo nhận brief:
+
+```
+mkdir -p <dự án>/handoff && cp scout/handoff/IDEA-007/*.md <dự án>/handoff/
+cd <dự án> && /mkt-setup      # tự thấy handoff/MARKETING_BRIEF.md
+/mkt pre                      # chạy song song với /team-build
+```
+
+| Chiều | File | Dùng để |
+|---|---|---|
+| scout → marketing | `MARKETING_BRIEF.md` | strategist và aso bắt đầu từ brief; KPI, mốc D14/D30 và mốc dừng giữ nguyên |
+| scout → marketing | `VALIDATION.md` mục "Test nội dung t0" | `/mkt t0` thử 2–3 ý tưởng bằng nội dung trước khi build |
+| marketing → scout | `mkt/T0_RESULT.md` | `validator` cập nhật giả định ĐỨNG / GÃY bằng số thật |
+| marketing → scout | `mkt/METRICS.md` mục `Phễu sản phẩm` | `/scout-review` lấy số ngày 14 và 30, chỉ hỏi bạn phần còn thiếu |
 
 ## Nguồn dữ liệu
 
@@ -161,14 +178,14 @@ Không nguồn nào được dùng một mình cho số doanh thu. Hai nguồn �
 
 Chạy kiểm thử hook: `bash plugins/izi-scout/scripts/tests/hooks.test.sh`.
 
-## Giới hạn hiện tại (0.2.0)
+## Giới hạn hiện tại (0.2.1)
 
 - Chưa chạy trọn một vòng `/scout` trên dữ liệu thật. Hook đã có kiểm thử tự động; skill và agent thì chưa.
 - Các địa chỉ RSS/API của App Store trong playbook chưa được gọi thử từ môi trường viết plugin này. Địa chỉ nào đổi thì agent chuyển sang nguồn dự phòng và ghi lại trong `evidence/`.
 - Chưa kiểm tra bản miễn phí của từng công cụ ước lượng (AppMagic, Appfigures…) cho xem được những gì; agent gặp chỗ bị chặn thì ghi lại và sang nguồn kế.
-- Validator không chạy quảng cáo. Test trả phí nó chỉ soạn kế hoạch; bạn tự chạy.
+- Validator không chạy quảng cáo. Test trả phí nó chỉ soạn kế hoạch; bạn tự chạy. Test nội dung miễn phí thì giao được cho izi-marketing (`/mkt t0`).
 - Chưa có văn phòng `office` như izi-team.
-- Team marketing vẫn là người thật nhận brief; chưa có team agent marketing.
+- Các file nối với izi-team và izi-marketing mới được kiểm bằng cách đọc chéo định dạng, chưa chạy trọn một app qua cả ba plugin.
 
 ## Giấy phép
 

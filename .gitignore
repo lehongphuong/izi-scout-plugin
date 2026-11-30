@@ -1,3 +1,5 @@
 .DS_Store
-scout/
-qa/
+# chỉ thư mục dữ liệu ở gốc repo; KHÔNG dùng `scout/` trần vì nó ẩn luôn plugins/izi-scout/skills/scout/
+/scout/
+/qa/
+/mkt/

@@ -7,7 +7,7 @@ description: Viết bộ bàn giao cho một ý tưởng đã duyệt của izi-
 `$ARGUMENTS`: `IDEA-xxx` (thẻ có sẵn trong `scout/ideas/`), hoặc một mô tả ý tưởng tự do.
 
 1. **Mô tả tự do, chưa có thẻ** → giao `idea-maker` tạo MỘT thẻ từ mô tả (ghi rõ `nguồn: người dùng đưa`), rồi `market-analyst` + `critic` chấm như thường. Điểm dưới 55 → vẫn làm tiếp vì người dùng đã quyết, nhưng in cảnh báo kèm lý do mạnh nhất để không làm.
-2. Thẻ chưa có `handoff/IDEA-xxx/VALIDATION.md` → giao `validator` trước (bỏ qua nếu có tham số `no-validate`).
+2. Thẻ chưa có `handoff/IDEA-xxx/VALIDATION.md` → giao `validator` trước (bỏ qua nếu có tham số `no-validate`). Đã có VALIDATION nhưng sau đó xuất hiện `mkt/T0_RESULT.md` có dòng của IDEA này → giao `validator` cập nhật kết luận trước khi viết bộ bàn giao.
 3. Giao SONG SONG:
    - `product` → `scout/handoff/IDEA-xxx/REQUIREMENTS.md` theo khuôn bên dưới;
    - `gtm` → `scout/handoff/IDEA-xxx/MARKETING_BRIEF.md`.
@@ -62,4 +62,14 @@ Giới hạn: tổng số tính năng ≤ số FEAT làm được trong `MVP T�
 ```
 /team-build scout/handoff/IDEA-xxx/REQUIREMENTS.md
 ```
-Team marketing nhận `scout/handoff/IDEA-xxx/MARKETING_BRIEF.md`. Agent `store-review` của izi-team đọc mục "Store listing" trong brief khi soạn `qa/release/store/listing.md`.
+Bộ bàn giao phải nằm trong dự án app để hai team kia tự tìm thấy. In cho người dùng (thay `<dự án>`), và ghi dòng `Dự án: <đường dẫn>` vào đầu thẻ ý tưởng khi người dùng cho biết thư mục:
+```
+mkdir -p <dự án>/handoff && cp scout/handoff/IDEA-xxx/*.md <dự án>/handoff/
+cd <dự án>
+/team-build handoff/REQUIREMENTS.md        # izi-team: làm app
+/mkt-setup  →  /mkt pre                    # izi-marketing: chạy song song lúc đang build
+```
+- izi-marketing: `/mkt-setup` ghi `BRIEF: handoff/MARKETING_BRIEF.md`; strategist và aso bắt đầu từ brief, KPI và mốc dừng lấy nguyên mục 8.
+- izi-team: `store-review` lấy mục "4. Store listing" của brief làm bản gốc cho `qa/release/store/listing.md`.
+- Ngày 14 và 30 sau phát hành: `/scout-review IDEA-xxx` đọc `mkt/METRICS.md` mục `Phễu sản phẩm` của dự án đó.
+- Ý tưởng mới ở mức `CẦN TEST NỘI DUNG`: chưa bàn giao cho team code; chạy `/mkt-setup` giai đoạn `t0` (đọc mục "Test nội dung t0" trong VALIDATION.md), có `mkt/T0_RESULT.md` thì giao lại `validator`.
