@@ -18,7 +18,7 @@ Chấm tất cả thẻ được giao trong cùng một lượt để điểm so
 Với mỗi thẻ:
 1. **Kiểm nguồn trước khi tin.** Mở 2–3 link quan trọng nhất của thẻ bằng WebFetch (số doanh thu đối thủ lớn nhất, trích dẫn nỗi đau chính). Link chết, hoặc nội dung không nói điều thẻ ghi → tiêu chí đó 0 điểm và ghi `nguồn không khớp`.
 2. Chấm 6 tiêu chí theo bảng. Quy tắc cứng:
-   - Số ghi `giả định` → tối đa một nửa điểm của tiêu chí. Số ghi `chưa có nguồn` / `không rõ` → 0.
+   - Số ghi `ước lượng` (một nguồn) hoặc `giả định` → tối đa một nửa điểm của tiêu chí. Số ghi `nguồn lệch` → chấm theo số thấp. Số ghi `chưa có nguồn` / `không rõ` → 0.
    - Tiêu chí 1 đếm trích dẫn trong `PAINS.md` thật sự nói về nỗi đau mà thẻ trỏ tới. Trích dẫn lạc đề không tính.
    - Tiêu chí 3: điểm khác biệt phải là thứ đối thủ **không thể sửa trong một bản cập nhật**. Nếu sửa được trong một bản cập nhật → tối đa 7.
    - Tiêu chí 5: đếm số gạch đầu dòng MVP và thứ cần backend, tài khoản, thanh toán, AI tính phí. Tự ước số tuần, không lấy số trong thẻ.

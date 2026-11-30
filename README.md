@@ -35,7 +35,7 @@ Build app giờ rất nhanh, nên phần đắt nhất là build sai thứ. Tự
 ## Vòng chạy
 
 ```
-Bước 0  hỏi 1 lần: track, ngân sách quảng cáo, MVP tối đa, có Sensor Tower không → scout/CONFIG.md
+Bước 0  hỏi 1 lần: track (chọn nhiều được), ngân sách quảng cáo, MVP tối đa, nguồn số liệu → scout/CONFIG.md
 Bước 1  trend-scout quét tín hiệu ∥ pain-miner đào từng ngách (tối đa 4 song song)
 Bước 2  idea-maker tạo 8–12 thẻ ý tưởng, mỗi thẻ trỏ về nỗi đau có bằng chứng
 Bước 3  market-analyst điền số (tối đa 3 song song) → critic chấm tất cả trong một lượt
@@ -63,7 +63,9 @@ Mở Claude Code ở một thư mục dành cho nghiên cứu (repo riêng, ho�
 ```
 /scout                           quét rộng theo cấu hình
 /scout app cho thợ xây           đào sâu một ngách
-/scout ads quick                 track quảng cáo, vòng nhanh, bỏ kiểm chứng
+/scout ads quick                 chỉ track quảng cáo, vòng nhanh, bỏ kiểm chứng
+/scout vn                        chỉ track Việt Nam
+/scout reconfig                  hỏi lại cấu hình
 /scout auto                      không dừng hỏi, tự lấy ý tưởng điểm cao nhất đi tới bàn giao
 /scout-spec IDEA-007             viết bộ bàn giao cho một ý tưởng đã có thẻ
 /scout-spec "app nhắc tưới cây cho người trồng lan"     ý tưởng của bạn → thẻ, chấm, đặc tả, brief
@@ -72,13 +74,17 @@ Mở Claude Code ở một thư mục dành cho nghiên cứu (repo riêng, ho�
 
 Phiên bị ngắt: gõ lại `/scout` là chạy tiếp từ bước dở.
 
-### Ba track
+### Track
+
+Lần chạy đầu `/scout` hỏi bạn chọn track, chọn nhiều được. Mỗi vòng chạy mọi track đã chọn; mỗi ý tưởng thuộc một track và được chấm theo track đó.
 
 | Track | Mô hình | Mặc định | Thước đo chính |
 |---|---|---|---|
 | `sub` | Subscription | iOS, Mỹ và Tây Âu | Doanh thu mỗi lượt cài, trial thành trả tiền |
 | `ads` | Quảng cáo + gói bỏ quảng cáo | Android, Tier 2/3 | Lượt tải tự nhiên, số phiên mỗi ngày |
-| `b2b` | White-label cho doanh nghiệp nhỏ | Theo thị trường bạn chọn | Số doanh nghiệp cùng nhu cầu, giá họ đang trả |
+| `vn` | Theo bằng chứng của từng ý tưởng | iOS và Android, Việt Nam | Lượt tải tự nhiên ở VN, đối thủ nội địa có doanh thu |
+
+Track `b2b` (white-label cho doanh nghiệp nhỏ) vẫn có trong sổ tay nhưng không hỏi ở lần đầu; muốn dùng thì thêm vào dòng `TRACK` của `scout/CONFIG.md`.
 
 ## Thang điểm
 
@@ -139,10 +145,14 @@ scout/.guard-off
 | RSS và API tìm kiếm của App Store | Bảng xếp hạng, chi tiết app, review | Không cần khoá |
 | `google-play-scraper` (npm) | Bảng xếp hạng và review Google Play | Node |
 | WebSearch / WebFetch | Reddit, diễn đàn, Product Hunt, Indie Hackers, Google Trends | Có sẵn |
-| Sensor Tower | Doanh thu, lượt tải, quảng cáo đối thủ | MCP server hoặc API token của bạn |
-| Thư viện quảng cáo Meta / TikTok | Đối thủ đang chạy mẫu nào | Trình duyệt (Claude in Chrome) |
+| Sensor Tower bản web | Doanh thu, lượt tải của 3–5 đối thủ chính mỗi ý tưởng | Trình duyệt đã đăng nhập (Claude in Chrome) |
+| AppMagic, Appfigures, AppBrain, AppFollow, AppTweak, Similarweb | Số ước lượng để đối chiếu | Bản miễn phí, tới đâu dùng tới đó |
+| Dữ liệu store công khai | Khung lượt cài, tốc độ tăng đánh giá, thời gian trụ hạng | Không cần khoá |
+| Số founder tự công bố, báo cáo benchmark | Doanh thu app nhỏ, tỉ lệ chuyển đổi của ngành | WebSearch |
+| Thư viện quảng cáo Meta / TikTok | Đối thủ đang chạy mẫu nào | Trình duyệt |
+| Nhóm Facebook, Tinhte, Voz, TikTok, YouTube | Nỗi đau của người dùng Việt (track `vn`) | WebSearch, trình duyệt |
 
-Không có Sensor Tower thì team vẫn chạy, nhưng mọi số doanh thu đối thủ được ghi là `ước lượng` và critic cho tối đa nửa điểm ở tiêu chí liên quan. Để nối Sensor Tower, thêm MCP server của họ vào Claude Code theo hướng dẫn của Sensor Tower rồi ghi `SENSOR TOWER: có` trong `scout/CONFIG.md`.
+Không nguồn nào được dùng một mình cho số doanh thu. Hai nguồn độc lập khớp nhau trong 2 lần thì ghi `đo được`; một nguồn thì ghi `ước lượng` và critic cho tối đa nửa điểm; lệch quá 2 lần thì ghi cả hai và tính theo số thấp. Sensor Tower bản web có giới hạn lượt xem nên team chỉ dùng cho vài đối thủ quan trọng nhất. Có API hoặc MCP của Sensor Tower thì ghi `SENSOR TOWER: api` trong `scout/CONFIG.md`.
 
 ## Hook
 
@@ -151,10 +161,11 @@ Không có Sensor Tower thì team vẫn chạy, nhưng mọi số doanh thu đ�
 
 Chạy kiểm thử hook: `bash plugins/izi-scout/scripts/tests/hooks.test.sh`.
 
-## Giới hạn hiện tại (0.1.0)
+## Giới hạn hiện tại (0.2.0)
 
 - Chưa chạy trọn một vòng `/scout` trên dữ liệu thật. Hook đã có kiểm thử tự động; skill và agent thì chưa.
 - Các địa chỉ RSS/API của App Store trong playbook chưa được gọi thử từ môi trường viết plugin này. Địa chỉ nào đổi thì agent chuyển sang nguồn dự phòng và ghi lại trong `evidence/`.
+- Chưa kiểm tra bản miễn phí của từng công cụ ước lượng (AppMagic, Appfigures…) cho xem được những gì; agent gặp chỗ bị chặn thì ghi lại và sang nguồn kế.
 - Validator không chạy quảng cáo. Test trả phí nó chỉ soạn kế hoạch; bạn tự chạy.
 - Chưa có văn phòng `office` như izi-team.
 - Team marketing vẫn là người thật nhận brief; chưa có team agent marketing.

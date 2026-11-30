@@ -21,7 +21,7 @@ Ghi STATE như skill scout (`STATUS: RUNNING`, `BƯỚC: 6`; xong → `DONE`).
 
 ```
 # <Tên app> — Yêu cầu sản phẩm (IDEA-xxx)
-Nguồn: scout/ideas/IDEA-xxx-<slug>.md · Track: <sub|ads|b2b> · Ngày: <YYYY-MM-DD>
+Nguồn: scout/ideas/IDEA-xxx-<slug>.md · Track: <sub|ads|vn|b2b> · Ngày: <YYYY-MM-DD>
 
 ## 1. Một câu và người dùng mục tiêu
 ## 2. Thành phần cần làm

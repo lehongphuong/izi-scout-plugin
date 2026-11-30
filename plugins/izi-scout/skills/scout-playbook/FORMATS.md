@@ -37,13 +37,13 @@ Cần làm: <chỉ khi NEED_HUMAN>
 
 ## CONFIG.md
 ```
-TRACK: sub | ads | b2b            (có thể nhiều, cách nhau dấu phẩy)
-THỊ TRƯỜNG: us, gb, de            (mã nước store)
+TRACK: sub | ads | vn | b2b       (có thể nhiều, cách nhau dấu phẩy)
+THỊ TRƯỜNG: sub=us,gb,de · ads=in,id,br · vn=vn     (mã nước store theo từng track)
 NỀN TẢNG: ios | android | cả hai
 NGÂN SÁCH UA: <USD/tháng>
 MVP TỐI ĐA: <số tuần>
 STACK: <stack mặc định của team code>
-SENSOR TOWER: có | không
+SENSOR TOWER: web | api | không   (web = chỉ có tài khoản web, đọc qua trình duyệt đã đăng nhập)
 NGÁCH ƯU TIÊN: <danh sách, có thể trống>
 LOẠI THÊM: <ngoài danh sách loại của playbook>
 MỞ LẠI: <mục trong danh sách loại muốn cho phép>

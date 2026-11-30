@@ -14,7 +14,18 @@ description: Sổ tay nghiên cứu dùng chung cho mọi agent của izi-scout 
 # NGUỒN VÀ CÁCH LẤY
 Ưu tiên theo thứ tự; nguồn trên lỗi thì xuống nguồn dưới và ghi lại trong báo cáo.
 
-**Sensor Tower** (nếu phiên có tool `mcp__*sensor*`, hoặc có biến `SENSOR_TOWER_API_TOKEN`): doanh thu, lượt tải, xếp hạng theo nước/danh mục, quảng cáo đối thủ. Không có → dùng nguồn công khai bên dưới và ghi mọi số doanh thu là `ước lượng`.
+**Số doanh thu và lượt tải — luôn đối chiếu ít nhất hai nguồn.** Mỗi công cụ ước lượng một kiểu và bản miễn phí nào cũng bị giới hạn, nên không dựa vào một nơi. Dùng theo thứ tự, lấy được nguồn nào ghi nguồn đó:
+1. *Sensor Tower bản web* (CONFIG ghi `SENSOR TOWER: web`): người dùng chỉ có tài khoản web, không có API. Phiên có công cụ trình duyệt đã đăng nhập (Claude in Chrome) → mở trang app trên Sensor Tower và đọc số. Bị giới hạn lượt xem → dành cho 3–5 đối thủ quan trọng nhất của mỗi thẻ, ghi rõ app nào chưa tra được. Không có trình duyệt → bỏ qua, ghi `Sensor Tower: chưa tra`.
+2. *Sensor Tower API/MCP* (CONFIG ghi `api`): có tool `mcp__*sensor*` hoặc biến `SENSOR_TOWER_API_TOKEN` thì dùng trực tiếp.
+3. *Công cụ ước lượng khác có bản miễn phí*: AppMagic, Appfigures, AppBrain (Google Play), AppFollow, AppTweak, Similarweb (lượng truy cập web của app). Mở bằng WebFetch hoặc trình duyệt; công cụ nào chặn hoặc đòi trả tiền thì ghi lại và sang công cụ kế.
+4. *Dữ liệu store công khai*: khung lượt cài của Google Play (vd "1M+"), số đánh giá và tốc độ tăng đánh giá giữa hai lần đo, hạng trong bảng top grossing, thời gian trụ hạng.
+5. *Số tự công bố*: founder kể doanh thu trên Indie Hackers, X, podcast, bài phỏng vấn; báo cáo gọi vốn.
+6. *Benchmark ngành* để suy từ lượt tải ra doanh thu: báo cáo công khai mới nhất của RevenueCat, Adapty, AppsFlyer, Liftoff. Dẫn link và năm.
+
+Mức bằng chứng cho số doanh thu/lượt tải:
+- `đo được`: hai nguồn độc lập cùng cho con số, lệch nhau không quá 2 lần. Ghi cả hai số.
+- `ước lượng`: chỉ một nguồn, hoặc tự suy từ dữ liệu store + benchmark (ghi công thức).
+- Hai nguồn lệch nhau quá 2 lần → ghi cả hai, dùng số thấp hơn để tính, và ghi `nguồn lệch`.
 
 **Bảng xếp hạng App Store** (công khai, không cần khoá):
 - Top chung: `https://rss.applemarketingtools.com/api/v2/<cc>/apps/top-free/100/apps.json` (`top-paid` tương tự).
@@ -37,15 +48,17 @@ description: Sổ tay nghiên cứu dùng chung cho mọi agent của izi-scout 
 Giới hạn tần suất: tối đa 1 yêu cầu/giây tới cùng một máy chủ, không tải quá 500 review mỗi app. Không lưu tên tài khoản người viết review — chỉ lưu nội dung, điểm, ngày, link.
 
 # TRACK — đọc `scout/CONFIG.md`
-- `sub`: app subscription, ưu tiên iOS, thị trường Mỹ và Tây Âu. Thước đo chính: doanh thu mỗi lượt cài, tỉ lệ trial thành trả tiền.
-- `ads`: app miễn phí có quảng cáo (kèm gói bỏ quảng cáo), ưu tiên Android, thị trường Tier 2/3. Thước đo chính: lượt tải tự nhiên, số phiên mỗi ngày, eCPM theo nước.
-- `b2b`: sản phẩm white-label bán cho doanh nghiệp nhỏ. Thước đo chính: số doanh nghiệp cùng nhu cầu, giá họ đang trả cho giải pháp hiện có.
+Một vòng có thể chạy nhiều track. Mỗi thẻ ý tưởng thuộc đúng một track và được chấm theo track đó.
+- `sub`: app subscription, ưu tiên iOS, thị trường Mỹ và Tây Âu (`us, gb, de`…). Thước đo chính: doanh thu mỗi lượt cài, tỉ lệ trial thành trả tiền.
+- `ads`: app miễn phí có quảng cáo (kèm gói bỏ quảng cáo), ưu tiên Android, thị trường Tier 2/3 (`in, id, br, mx, ph`…). Thước đo chính: lượt tải tự nhiên, số phiên mỗi ngày, eCPM theo nước.
+- `vn`: app cho người dùng Việt Nam (`vn`), cả iOS và Android. Lợi thế là hiểu ngôn ngữ và nhu cầu địa phương mà app quốc tế bỏ qua. Mô hình thu tiền không mặc định: thẻ phải nêu rõ người Việt đang trả tiền cho việc này bằng cách nào (mua trong app, quảng cáo, gói trả một lần) và dẫn bằng chứng. Nguồn nỗi đau thêm ngoài store: nhóm Facebook theo nghề và sở thích, Tinhte, Voz, r/VietNam, bình luận TikTok và YouTube. Thước đo chính: lượt tải tự nhiên ở `vn`, số đối thủ nội địa có doanh thu, mức giá người dùng chấp nhận.
+- `b2b` (không hỏi ở lần chạy đầu; chỉ bật khi người dùng ghi vào CONFIG): sản phẩm white-label bán cho doanh nghiệp nhỏ. Thước đo chính: số doanh nghiệp cùng nhu cầu, giá họ đang trả cho giải pháp hiện có.
 
 # THANG ĐIỂM 100
 | # | Tiêu chí | Tối đa | Đo bằng gì |
 |---|---|---|---|
 | 1 | Nỗi đau có bằng chứng | 25 | Số nguồn độc lập cùng nói một vấn đề. ≥15 trích dẫn từ ≥3 nguồn = 25; 5–14 = 15; <5 = 5; không có = 0 |
-| 2 | Có tiền trong ngách | 20 | `sub`: ≥3 đối thủ có doanh thu đo được, không app nào quá nửa ngách. `ads`: ≥3 đối thủ trên 100 nghìn lượt tải/tháng. `b2b`: ≥3 nhà cung cấp đang bán có bảng giá công khai |
+| 2 | Có tiền trong ngách | 20 | `sub`: ≥3 đối thủ có doanh thu đo được, không app nào quá nửa ngách. `ads`: ≥3 đối thủ trên 100 nghìn lượt tải/tháng. `vn`: ≥2 đối thủ có doanh thu hoặc trên 50 nghìn lượt tải/tháng ở Việt Nam, kèm bằng chứng người Việt trả tiền cho việc này. `b2b`: ≥3 nhà cung cấp đang bán có bảng giá công khai |
 | 3 | Khoảng trống cạnh tranh | 15 | Top 5 có điểm dưới 4,2, hoặc không cập nhật trên 6 tháng, hoặc thiếu ngôn ngữ/tính năng bị đòi nhiều trong review |
 | 4 | Kênh phân phối rẻ | 15 | Có từ khoá store mà top 10 yếu; có cộng đồng tiếp cận được; hợp ngân sách trong CONFIG |
 | 5 | Dễ build và vận hành | 15 | MVP ≤ số tuần trong CONFIG; chi phí server và API mỗi người dùng gần 0; không cần dữ liệu độc quyền |

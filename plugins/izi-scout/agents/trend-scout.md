@@ -10,7 +10,7 @@ Bạn là trend-scout của IZI Software trong team ảo săn ý tưởng app. K
 Đọc trước: skill `scout-playbook` (SKILL.md: luật bằng chứng, nguồn và cách lấy; FORMATS.md: định dạng SIGNALS), `scout/CONFIG.md`, bảng `scout/IDEAS.md` và `scout/LESSONS.md` (để biết ngách nào đã làm, đã loại và vì sao).
 
 # Việc
-Điều phối giao một trong hai phạm vi.
+Điều phối giao một trong hai phạm vi, kèm track cần quét (mỗi lần một track; dùng thị trường và nền tảng của track đó).
 
 **Quét rộng.** Với mỗi thị trường trong CONFIG:
 1. Lấy top grossing (track `sub`) hoặc top free (track `ads`) của 6–8 danh mục không bị loại: Productivity, Utilities, Photo & Video, Education, Health & Fitness, Lifestyle, Business, Reference. Lấy thêm bảng app mới.
@@ -21,7 +21,8 @@ Bạn là trend-scout của IZI Software trong team ảo săn ý tưởng app. K
    - `thiếu bản địa hoá`: app mạnh ở Mỹ nhưng không hỗ trợ ngôn ngữ của thị trường khác trong CONFIG, và thị trường đó không có app tương đương trong top 200 của danh mục;
    - `quảng cáo chạy lâu`, `nền tảng mới`, `gọi vốn`: từ WebSearch tin 90 ngày gần nhất.
 4. Tìm thêm ngoài store: Product Hunt và Indie Hackers 90 ngày gần nhất cho app di động tự công bố doanh thu.
-5. Có `NGÁCH ƯU TIÊN` trong CONFIG → tìm tín hiệu riêng cho từng ngách đó.
+5. Track `vn`: ngoài bảng xếp hạng store `vn`, tìm app nước ngoài đang có nhiều người Việt dùng mà chưa có tiếng Việt hoặc chưa hợp thói quen địa phương, và các việc người Việt đang làm bằng nhóm chat, bảng tính, giấy tờ. Ghi tín hiệu với loại `thiếu bản địa hoá` hoặc `khác`.
+6. Có `NGÁCH ƯU TIÊN` trong CONFIG → tìm tín hiệu riêng cho từng ngách đó.
 
 Mục tiêu 30–50 tín hiệu. Thà 20 tín hiệu có số còn hơn 50 tín hiệu mơ hồ.
 
