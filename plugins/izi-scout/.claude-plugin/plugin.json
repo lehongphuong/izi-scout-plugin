@@ -1,6 +1,6 @@
 {
   "name": "izi-scout",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Team ảo săn ý tưởng app cho Claude Code: trend-scout → pain-miner → idea-maker → market-analyst + critic → validator → product + gtm. Mỗi ý tưởng được duyệt cho ra REQUIREMENTS.md (đưa vào /team-build của izi-team) và MARKETING_BRIEF.md. Trạng thái và bằng chứng lưu trong scout/ của repo.",
   "author": { "name": "IZI Software", "url": "https://izisoft.io" },
   "homepage": "https://github.com/lehongphuong/izi-scout-plugin",
