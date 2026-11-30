@@ -1,0 +1,14 @@
+{
+  "name": "izisoft-scout",
+  "owner": { "name": "IZI Software", "url": "https://github.com/lehongphuong" },
+  "metadata": { "description": "Plugin săn ý tưởng app của IZI Software cho Claude Code" },
+  "plugins": [
+    {
+      "name": "izi-scout",
+      "source": "./plugins/izi-scout",
+      "description": "Team ảo săn ý tưởng app: quét tín hiệu thị trường, đào nỗi đau người dùng, tạo và phản biện ý tưởng, kiểm chứng nhu cầu, rồi bàn giao REQUIREMENTS.md cho team code và MARKETING_BRIEF.md cho team marketing",
+      "version": "0.1.0",
+      "category": "productivity"
+    }
+  ]
+}
