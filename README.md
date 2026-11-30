@@ -178,7 +178,7 @@ Không nguồn nào được dùng một mình cho số doanh thu. Hai nguồn �
 
 Chạy kiểm thử hook: `bash plugins/izi-scout/scripts/tests/hooks.test.sh`.
 
-## Giới hạn hiện tại (0.2.1)
+## Giới hạn hiện tại (0.2.2)
 
 - Chưa chạy trọn một vòng `/scout` trên dữ liệu thật. Hook đã có kiểm thử tự động; skill và agent thì chưa.
 - Các địa chỉ RSS/API của App Store trong playbook chưa được gọi thử từ môi trường viết plugin này. Địa chỉ nào đổi thì agent chuyển sang nguồn dự phòng và ghi lại trong `evidence/`.
