@@ -176,7 +176,13 @@ Không nguồn nào được dùng một mình cho số doanh thu. Hai nguồn �
 - `keep-going.sh` (Stop): không cho phiên điều phối dừng khi `scout/STATE.md` còn `STATUS: RUNNING` và không còn agent nền nào chạy. Dừng được khi `DONE` hoặc `NEED_HUMAN`.
 - `scout-guard.sh`: chặn điều phối tự nghiên cứu (WebSearch, WebFetch, `curl`), chờ bằng vòng lặp, hoặc ghi file ngoài `scout/`. Sub agent và các phiên khác không bị ảnh hưởng. Tắt: `touch scout/.guard-off` hoặc `IZI_SCOUT_GUARD=0`.
 
+- `unattended.sh`: chặn AskUserQuestion khi `IZI_UNATTENDED=1` hoặc `IZI_COMPANY=1` (xem "Chạy không người").
+
 Chạy kiểm thử hook: `bash plugins/izi-scout/scripts/tests/hooks.test.sh`.
+
+### Chạy không người
+
+Đặt `IZI_UNATTENDED=1` (cron, `claude -p`) hoặc để [izi-company](https://github.com/lehongphuong/izi-company-plugin) mở phiên (`IZI_COMPANY=1`): hook `unattended.sh` chặn mọi hộp hỏi, và điều phối lấy câu trả lời từ tham số lệnh, rồi mục `## Trả lời sẵn` trong `CLAUDE.md` của dự án, rồi phương án được khuyên (ghi giả định vào `scout/STATE.md`). Việc chỉ người thật làm được thì ghi `STATUS: NEED_HUMAN` kèm `Lý do` và `Cần làm` rồi dừng. Ví dụ: `IZI_UNATTENDED=1 claude -p "/scout vn"`.
 
 ## Giới hạn hiện tại (0.2.2)
 

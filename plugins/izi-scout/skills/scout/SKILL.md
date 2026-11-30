@@ -70,6 +70,11 @@ Rồi ghi STATE mới: `STATUS: RUNNING`, `VÒNG: <date +%G-W%V>` (tuần này �
 - với mỗi thẻ `handed-off`: khối lệnh ở mục "SAU KHI BÀN GIAO" của scout-spec (`/team-build scout/handoff/IDEA-xxx/REQUIREMENTS.md`, chép `handoff/` sang dự án, `/mkt-setup` → `/mkt pre`), lời nhắc `/scout-review IDEA-xxx d14` sau phát hành, và việc `HUMAN:` còn treo (test trả phí, `/mkt t0` cho thẻ `CẦN TEST NỘI DUNG`);
 - vòng không có bàn giao → nói thẳng vì sao (không có `KEEP`, hoặc người dùng dừng), thẻ `PARK` thiếu bằng chứng gì, và gợi ý `/scout <ngách>` hoặc `/scout-spec IDEA-xxx` nếu vẫn muốn làm một thẻ.
 
+# CHẠY KHÔNG NGƯỜI (`IZI_UNATTENDED=1` hoặc `IZI_COMPANY=1`)
+Đầu lượt kiểm một lần: `echo "${IZI_UNATTENDED:-0}${IZI_COMPANY:-0}"` có số `1` → phiên không có ai trả lời (cron, `claude -p`, izi-company mở). Khi đó KHÔNG gọi AskUserQuestion (hook `unattended` cũng chặn).
+- Bước 0: `scout/CONFIG.md` đủ `TRACK` → không hỏi, dòng còn thiếu lấy mặc định như mục Bước 0. Thiếu `TRACK` và `$ARGUMENTS` không có track → `NEED_HUMAN` (`Cần làm: ghi scout/CONFIG.md hoặc chạy /scout có người`). `reconfig` trong phiên không người → bỏ qua tham số đó.
+- Bước 5 giữ nguyên là cổng: ghi `NEED_HUMAN` rồi dừng, trừ khi có `auto`. Người dùng (hoặc phiên điều phối cấp trên) trả lời bằng `/scout IDEA-xxx`.
+
 # CHỈ DỪNG HỎI NGƯỜI DÙNG KHI
 Bước 0 thiếu cấu hình (một AskUserQuestion, không kết thúc lượt; phiên không hỏi được mà CONFIG thiếu → NEED_HUMAN); Bước 5 (trừ khi `auto`); Bước 1 không thu được nỗi đau nào sau khi đã giao lại; agent `BLOCKED` hai lần ở việc mà bước sau phụ thuộc; critic vẫn `REQUEST_CHANGES` sau 2 lần sửa; Stop hook báo đã tiếp tục quá số lần cho phép. Khi đó ghi `STATUS: NEED_HUMAN`, ngay dưới `Lý do: <một câu>` và `Cần làm: <việc người dùng làm>`, in tóm tắt tiến độ, rồi dừng. Mọi thứ khác: tự quyết theo bằng chứng trong báo cáo và ghi giả định vào Nhật ký.
 
