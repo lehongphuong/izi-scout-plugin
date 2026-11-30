@@ -2,6 +2,9 @@
 # Kiểm thử keep-going.sh (Stop) + scout-guard.sh. Chạy: bash scripts/tests/hooks.test.sh
 # In "PASS n/n"; có ca hỏng thì exit 1. Mọi thứ chạy trong thư mục tạm.
 
+# bash 3.2 (macOS) brace-expand chuỗi JSON "{…,…}" nằm trong "$(…)" làm lệch tham số của check → tắt.
+set +B
+
 SRC=$(cd "$(dirname "$0")/.." && pwd)
 T=$(mktemp -d 2>/dev/null || mktemp -d -t scouthooks)
 trap 'rm -rf "$T"' EXIT
@@ -85,6 +88,13 @@ check "ghi STATE → vào sổ" "pm3" "$(cat "$P/scout/.pm-sessions")"
 check "stdin rỗng" "" "$(sg "")"
 check "JSON rác" "" "$(sg "{{{not json")"
 check "event lạ" "" "$(sg "{\"hook_event_name\":\"SessionStart\",\"cwd\":\"$P\"}")"
+
+# --- unattended: chặn hộp hỏi khi chạy không người ---
+UA="$SRC/unattended.sh"
+check "unattended tắt → im lặng" "" "$(printf '{}' | env -u IZI_COMPANY -u IZI_UNATTENDED bash "$UA")"
+check "IZI_COMPANY=1 → chặn AskUserQuestion" '"permissionDecision":"deny"' "$(printf '{}' | IZI_COMPANY=1 bash "$UA")"
+check "IZI_UNATTENDED=1 → chặn, trỏ đúng STATE" 'scout/STATE.md' "$(printf '{}' | IZI_UNATTENDED=1 bash "$UA")"
+check "kết quả là JSON hợp lệ" "ok" "$(printf '{}' | IZI_COMPANY=1 bash "$UA" | python3 -c 'import json,sys; json.load(sys.stdin); print("ok")')"
 
 echo "PASS $pass/$total"
 [ "$pass" = "$total" ]
