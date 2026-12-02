@@ -161,13 +161,17 @@ def main():
     sroot = os.environ.get("SG_SROOT") or root
     cwd = d.get("cwd") if isinstance(d.get("cwd"), str) else ""
 
-    def register():
+    def register(create=False):
+        # create=True chỉ khi người dùng gõ lệnh /scout: lúc đó mới được tạo scout/. Phiên khác chỉ nhắc tới
+        # <lab>/scout/STATE.md (điều phối izi-company) không được làm mọc scout/ ở thư mục đang đứng.
         if not sid or aid: return
-        base = sroot or os.environ.get("SG_FALLBACK") or cwd
+        base = sroot or ((os.environ.get("SG_FALLBACK") or cwd) if create else "")
         if not base: return
         sd = os.path.join(base, "scout")
         try:
-            if not os.path.isdir(sd): os.makedirs(sd)
+            if not os.path.isdir(sd):
+                if not create: return
+                os.makedirs(sd)
             p = os.path.join(sd, ".pm-sessions")
             if sid in (read_lines(p) or set()): return
             with open(p, "a", encoding="utf-8") as f: f.write(sid + "\n")
@@ -181,7 +185,7 @@ def main():
     if ev == "UserPromptSubmit":
         pr = d.get("prompt")
         pr = pr if isinstance(pr, str) else ""
-        if CMD_RE.search(pr) or TAG_RE.search(pr): register()
+        if CMD_RE.search(pr) or TAG_RE.search(pr): register(True)
         return
     if ev == "SubagentStart":
         p = agent_file()
