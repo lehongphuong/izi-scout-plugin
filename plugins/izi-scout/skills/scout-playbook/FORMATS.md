@@ -44,6 +44,7 @@ NGÂN SÁCH UA: <USD/tháng>
 MVP TỐI ĐA: <số tuần>
 STACK: <stack mặc định của team code>
 SENSOR TOWER: web | api | không   (web = chỉ có tài khoản web, đọc qua trình duyệt đã đăng nhập)
+APPMAGIC: web | không             (web = đọc bảng xếp hạng và số app trên appmagic.rocks qua trình duyệt; thiếu dòng này = không)
 NGÁCH ƯU TIÊN: <danh sách, có thể trống>
 LOẠI THÊM: <ngoài danh sách loại của playbook>
 MỞ LẠI: <mục trong danh sách loại muốn cho phép>

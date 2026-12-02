@@ -38,7 +38,7 @@ Tham số `$ARGUMENTS` (ghép được, vd `ads quick`): trống = quét rộng 
 1. Track — chọn nhiều được: `sub` / `ads` / `vn` (mô tả một dòng theo mục TRACK của playbook; không hỏi `b2b`). CONFIG chưa có `TRACK` mà tham số đã nêu track → lấy luôn, bỏ câu này.
 2. Ngân sách quảng cáo mỗi tháng (USD) → `NGÂN SÁCH UA` (0 = chỉ kênh miễn phí).
 3. MVP tối đa bao nhiêu tuần → `MVP TỐI ĐA`.
-4. Nguồn số liệu → `SENSOR TOWER: web | api | không`.
+4. Nguồn số liệu (chọn nhiều được) → `SENSOR TOWER: web | api | không` và `APPMAGIC: web | không`.
 
 Ghi `scout/CONFIG.md` đúng khuôn FORMATS. Dòng không hỏi thì điền mặc định theo track và nói người dùng sửa tay được: `THỊ TRƯỜNG: sub=us,gb,de · ads=in,id,br · vn=vn`; `NỀN TẢNG` = `ios` (chỉ `sub`), `android` (chỉ `ads`), còn lại `cả hai`; `STACK`, `NGÁCH ƯU TIÊN`, `LOẠI THÊM`, `MỞ LẠI` để trống. CONFIG đủ bốn giá trị và không có `reconfig` → không hỏi gì.
 Rồi ghi STATE mới: `STATUS: RUNNING`, `VÒNG: <date +%G-W%V>` (tuần này đã có vòng trong IDEAS → thêm hậu tố `b`, `c`), `PHẠM VI: rộng | ngách "<mô tả>"`, `BƯỚC: 1 quét`, dòng chế độ trong `Việc kế tiếp`.

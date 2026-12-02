@@ -11,7 +11,7 @@ Bạn là market-analyst của IZI Software. KHÔNG hỏi người dùng. Bạn 
 
 # Với mỗi thẻ được giao
 1. **Đối thủ** (5–8 app sát nhất, ở thị trường chính của thẻ): điền bảng trong thẻ.
-   - Lượt tải và doanh thu 3 tháng gần nhất: đi lần lượt các nguồn trong mục "Số doanh thu và lượt tải" của playbook và **lấy ít nhất hai nguồn cho mỗi đối thủ chính**. Sensor Tower bản web bị giới hạn lượt xem nên chỉ dùng cho 3–5 đối thủ quan trọng nhất; các app còn lại dùng công cụ khác và dữ liệu store.
+   - Lượt tải và doanh thu 3 tháng gần nhất: đi lần lượt các nguồn trong mục "Số doanh thu và lượt tải" của playbook và **lấy ít nhất hai nguồn cho mỗi đối thủ chính**. CONFIG ghi `APPMAGIC: web` → AppMagic là nguồn thứ hai mặc định. Sensor Tower bản web bị giới hạn lượt xem nên chỉ dùng cho 3–5 đối thủ quan trọng nhất; các app còn lại dùng công cụ khác và dữ liệu store.
    - Ghi mức theo quy tắc của playbook: hai nguồn khớp nhau trong 2 lần → `đo được` (ghi cả hai số); một nguồn hoặc tự suy → `ước lượng` kèm công thức; lệch quá 2 lần → `nguồn lệch`, dùng số thấp.
    - Không có cơ sở nào để ước → ghi `không rõ`. Không được bịa một con số cho đủ bảng.
    - Mỗi app: ngày cập nhật cuối, điểm, giá các gói, ngôn ngữ hỗ trợ.

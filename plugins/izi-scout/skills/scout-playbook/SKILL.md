@@ -1,6 +1,6 @@
 ---
 name: scout-playbook
-description: Sổ tay nghiên cứu dùng chung cho mọi agent của izi-scout — luật bằng chứng, cách lấy dữ liệu từ từng nguồn (bảng xếp hạng store, review, Reddit, Sensor Tower), thang chấm điểm ý tưởng theo track, danh sách loại ngay. Agent đọc file này trước khi làm; định dạng file nằm ở FORMATS.md cùng thư mục.
+description: Sổ tay nghiên cứu dùng chung cho mọi agent của izi-scout — luật bằng chứng, cách lấy dữ liệu từ từng nguồn (bảng xếp hạng store, AppMagic, review, Reddit, Sensor Tower), thang chấm điểm ý tưởng theo track, danh sách loại ngay. Agent đọc file này trước khi làm; định dạng file nằm ở FORMATS.md cùng thư mục.
 ---
 
 # LUẬT BẰNG CHỨNG — áp dụng cho mọi agent
@@ -17,15 +17,22 @@ description: Sổ tay nghiên cứu dùng chung cho mọi agent của izi-scout 
 **Số doanh thu và lượt tải — luôn đối chiếu ít nhất hai nguồn.** Mỗi công cụ ước lượng một kiểu và bản miễn phí nào cũng bị giới hạn, nên không dựa vào một nơi. Dùng theo thứ tự, lấy được nguồn nào ghi nguồn đó:
 1. *Sensor Tower bản web* (CONFIG ghi `SENSOR TOWER: web`): người dùng chỉ có tài khoản web, không có API. Phiên có công cụ trình duyệt đã đăng nhập (Claude in Chrome) → mở trang app trên Sensor Tower và đọc số. Bị giới hạn lượt xem → dành cho 3–5 đối thủ quan trọng nhất của mỗi thẻ, ghi rõ app nào chưa tra được. Không có trình duyệt → bỏ qua, ghi `Sensor Tower: chưa tra`.
 2. *Sensor Tower API/MCP* (CONFIG ghi `api`): có tool `mcp__*sensor*` hoặc biến `SENSOR_TOWER_API_TOKEN` thì dùng trực tiếp.
-3. *Công cụ ước lượng khác có bản miễn phí*: AppMagic, Appfigures, AppBrain (Google Play), AppFollow, AppTweak, Similarweb (lượng truy cập web của app). Mở bằng WebFetch hoặc trình duyệt; công cụ nào chặn hoặc đòi trả tiền thì ghi lại và sang công cụ kế.
-4. *Dữ liệu store công khai*: khung lượt cài của Google Play (vd "1M+"), số đánh giá và tốc độ tăng đánh giá giữa hai lần đo, hạng trong bảng top grossing, thời gian trụ hạng.
-5. *Số tự công bố*: founder kể doanh thu trên Indie Hackers, X, podcast, bài phỏng vấn; báo cáo gọi vốn.
-6. *Benchmark ngành* để suy từ lượt tải ra doanh thu: báo cáo công khai mới nhất của RevenueCat, Adapty, AppsFlyer, Liftoff. Dẫn link và năm.
+3. *AppMagic bản web* (CONFIG ghi `APPMAGIC: web`): mở trang app trên `https://appmagic.rocks` bằng trình duyệt đã đăng nhập, đọc lượt tải và doanh thu ước lượng theo nước và theo tháng. Đây là nguồn thứ hai để đối chiếu với Sensor Tower. Ghi nguồn dạng `AppMagic: <tên app>, <nước>, <tháng>`.
+4. *Công cụ ước lượng khác có bản miễn phí*: Appfigures, AppBrain (Google Play), AppFollow, AppTweak, Similarweb (lượng truy cập web của app). Mở bằng WebFetch hoặc trình duyệt; công cụ nào chặn hoặc đòi trả tiền thì ghi lại và sang công cụ kế.
+5. *Dữ liệu store công khai*: khung lượt cài của Google Play (vd "1M+"), số đánh giá và tốc độ tăng đánh giá giữa hai lần đo, hạng trong bảng top grossing, thời gian trụ hạng.
+6. *Số tự công bố*: founder kể doanh thu trên Indie Hackers, X, podcast, bài phỏng vấn; báo cáo gọi vốn.
+7. *Benchmark ngành* để suy từ lượt tải ra doanh thu: báo cáo công khai mới nhất của RevenueCat, Adapty, AppsFlyer, Liftoff. Dẫn link và năm.
 
 Mức bằng chứng cho số doanh thu/lượt tải:
 - `đo được`: hai nguồn độc lập cùng cho con số, lệch nhau không quá 2 lần. Ghi cả hai số.
 - `ước lượng`: chỉ một nguồn, hoặc tự suy từ dữ liệu store + benchmark (ghi công thức).
 - Hai nguồn lệch nhau quá 2 lần → ghi cả hai, dùng số thấp hơn để tính, và ghi `nguồn lệch`.
+
+**Bảng xếp hạng AppMagic** (CONFIG ghi `APPMAGIC: web`; cần trình duyệt): `https://appmagic.rocks/top-charts/apps`. Khác bảng của store ở chỗ mỗi dòng có sẵn **lượt tải và doanh thu ước lượng**, nên lọc được app nhỏ đang có tiền mà không phải tra từng app.
+- Chọn bộ lọc ngay trên trang (store, nước, danh mục hoặc tag, loại bảng free / grossing, khoảng thời gian) rồi đọc bảng bằng `get_page_text`. Không đoán tham số URL; sau khi chọn xong thì chép URL trên thanh địa chỉ làm nguồn.
+- Mỗi tổ hợp nước × danh mục đọc một lần, lưu bảng đã lọc vào file evidence. Tối đa 1 trang mỗi 3 giây.
+- Trang đòi đăng nhập, chỉ hiện vài dòng đầu, hoặc khoá cột số vì gói miễn phí → ghi `AppMagic: bị giới hạn (<giới hạn gì>)`, dùng phần đọc được và quay về bảng App Store / Google Play bên dưới cho phần còn lại. Không tự đăng ký, không bấm nâng cấp gói.
+- Số của AppMagic là `ước lượng` một nguồn; thành `đo được` khi một nguồn độc lập khác cho con số lệch không quá 2 lần.
 
 **Bảng xếp hạng App Store** (công khai, không cần khoá):
 - Top chung: `https://rss.applemarketingtools.com/api/v2/<cc>/apps/top-free/100/apps.json` (`top-paid` tương tự).
