@@ -47,6 +47,7 @@ SENSOR TOWER: web | api | không   (web = chỉ có tài khoản web, đọc qua
 NGÁCH ƯU TIÊN: <danh sách, có thể trống>
 LOẠI THÊM: <ngoài danh sách loại của playbook>
 MỞ LẠI: <mục trong danh sách loại muốn cho phép>
+NGUỒN BỊ CHẶN: <tên miền + ngày bị chặn, vd reddit.com 2026-12-03 · voz.vn 2026-12-03; agent bỏ qua, quá 30 ngày thì xoá để thử lại>
 ```
 
 ## SIGNALS.md — một dòng một tín hiệu
@@ -55,6 +56,8 @@ MỞ LẠI: <mục trong danh sách loại muốn cho phép>
 | S-031 | 2026-12 | tăng hạng | <app> vào top 50 Productivity US sau 3 tuần | hạng 212→41 | <url> | ghi chú giọng nói cho thợ |
 ```
 Loại: `tăng hạng` · `app mới có doanh thu` · `đối thủ bỏ bê` · `thiếu bản địa hoá` · `quảng cáo chạy lâu` · `nền tảng mới` (API, tính năng OS) · `gọi vốn` · `khác`.
+
+`SIGNALS.md` và `PAINS.md` chỉ giữ vòng hiện tại: đầu mỗi vòng điều phối chạy `scripts/archive-round.sh`, dời phần cũ sang `scout/archive/<ngày-giờ>-SIGNALS.md` / `-PAINS.md` và để lại dòng `ID lớn nhất đã dùng: P-xxx`. Thẻ vòng cũ trỏ tới ID không còn trong file → tra bằng `grep -n -A25 'P-xxx' scout/archive/*-PAINS.md`, không đọc cả file lưu trữ.
 
 ## PAINS.md — một khối một nỗi đau
 ```

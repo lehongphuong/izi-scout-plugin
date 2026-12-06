@@ -45,6 +45,8 @@ Mức bằng chứng cho số doanh thu/lượt tải:
 
 **Quảng cáo đối thủ**: Thư viện quảng cáo Meta, TikTok Creative Center (cần trình duyệt). Đối thủ chạy cùng một mẫu quảng cáo trên 30 ngày là tín hiệu mẫu đó có lãi.
 
+**Nguồn bị chặn**: nguồn có trong dòng `NGUỒN BỊ CHẶN` của CONFIG (hoặc điều phối chép vào prompt) → bỏ qua, không thử lại, dùng nguồn dự phòng; Reddit/Facebook chỉ thử lại qua trình duyệt khi có Claude in Chrome. Nguồn mới bị chặn suốt lượt (sau 2 lần thử) → báo trong dòng `BLOCKED_SOURCES: <tên miền>, …` của báo cáo để điều phối ghi vào CONFIG.
+
 Giới hạn tần suất: tối đa 1 yêu cầu/giây tới cùng một máy chủ, không tải quá 500 review mỗi app. Không lưu tên tài khoản người viết review — chỉ lưu nội dung, điểm, ngày, link.
 
 # TRACK — đọc `scout/CONFIG.md`
